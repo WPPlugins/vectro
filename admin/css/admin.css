@@ -1,0 +1,631 @@
+/* =============================================================================
+   Vectro Admin: Minimal Industrial
+   System fonts only. Black/white/grey palette with functional accents.
+   ============================================================================= */
+
+:root {
+	--vectro-black:       #111;
+	--vectro-white:       #fff;
+	--vectro-grey-100:    #f5f5f5;
+	--vectro-grey-200:    #e8e8e8;
+	--vectro-grey-400:    #aaa;
+	--vectro-grey-600:    #666;
+	--vectro-grey-800:    #333;
+	--vectro-green:       #1a9e5c;
+	--vectro-green-light: #e6f7f0;
+	--vectro-amber:       #d48806;
+	--vectro-amber-light: #fff8e1;
+	--vectro-red:         #c0392b;
+	--vectro-red-light:   #fdf2f2;
+	--vectro-blue:        #1a6dd4;
+	--vectro-blue-light:  #e8f0fd;
+	--vectro-radius:      4px;
+	--vectro-font:        -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+	--vectro-mono:        "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+/* ---- Reset ---- */
+.vectro-wrap *,
+.vectro-wrap *::before,
+.vectro-wrap *::after { box-sizing: border-box; }
+
+.vectro-wrap {
+	font-family: var(--vectro-font);
+	font-size: 13px;
+	color: var(--vectro-black);
+	margin: 0;
+	max-width: 1060px;
+}
+
+/* ============================================================
+   Header
+   ============================================================ */
+
+.vectro-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 18px 0 14px;
+	border-bottom: 2px solid var(--vectro-black);
+	margin-bottom: 28px;
+	flex-wrap: wrap;
+	gap: 12px;
+}
+
+.vectro-brand {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	color: var(--vectro-black);
+}
+
+.vectro-brand-name {
+	font-size: 17px;
+	font-weight: 700;
+	letter-spacing: -0.3px;
+}
+
+.vectro-version {
+	font-size: 11px;
+	font-family: var(--vectro-mono);
+	color: var(--vectro-grey-600);
+	background: var(--vectro-grey-200);
+	padding: 2px 6px;
+	border-radius: var(--vectro-radius);
+}
+
+/* ============================================================
+   Navigation
+   ============================================================ */
+
+.vectro-nav { display: flex; gap: 2px; flex-wrap: wrap; }
+
+.vectro-nav-link {
+	display: inline-block;
+	padding: 6px 12px;
+	color: var(--vectro-grey-600);
+	text-decoration: none;
+	border-radius: var(--vectro-radius);
+	font-size: 12px;
+	font-weight: 500;
+	transition: background .1s, color .1s;
+}
+
+.vectro-nav-link:hover { color: var(--vectro-black); background: var(--vectro-grey-200); }
+.vectro-nav-link.active { color: var(--vectro-white); background: var(--vectro-black); }
+
+/* ============================================================
+   Main + Sections
+   ============================================================ */
+
+.vectro-main { padding-bottom: 40px; }
+
+/* Pro: constrain width on the Diagnostics and Site Setup pages only — they
+   render long single-column forms/tables that spread too wide otherwise. */
+body.vectro_page_vectro-diagnostics .vectro-main,
+body.vectro_page_vectro-site-setup .vectro-main {
+	max-width: 1200px;
+	margin: 0 auto;
+}
+
+.vectro-section { margin-bottom: 32px; }
+
+.vectro-section-hd {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 16px;
+}
+
+.vectro-section-hd h2,
+.vectro-section h2 {
+	font-size: 15px;
+	font-weight: 700;
+	margin: 0 0 16px;
+	padding: 0;
+	color: var(--vectro-black);
+	border: none;
+}
+
+.vectro-section-hd h2 { margin: 0; }
+
+.vectro-desc {
+	color: var(--vectro-grey-600);
+	margin: 0 0 20px;
+	line-height: 1.5;
+}
+
+.vectro-desc-sm { font-size: 11px; margin-top: 12px; margin-bottom: 0; }
+
+/* ============================================================
+   Module Grid
+   ============================================================ */
+
+.vectro-module-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+	gap: 16px;
+	margin-bottom: 28px;
+}
+
+.vectro-module-card {
+	background: var(--vectro-white);
+	border: 1px solid var(--vectro-grey-200);
+	border-radius: var(--vectro-radius);
+	padding: 18px;
+	transition: border-color .15s;
+}
+
+.vectro-module-card:not(.is-active) { border-color: #e4e4e3; }
+.vectro-module-card.is-active { border-color: #18181b; }
+
+.vectro-module-card:not(.is-active) .vectro-module-name,
+.vectro-module-card:not(.is-active) .vectro-module-desc { color: #52525b; }
+.vectro-module-card.is-active .vectro-module-name { color: #18181b; }
+
+.vectro-module-card-top {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	margin-bottom: 10px;
+}
+
+.vectro-module-icon { color: var(--vectro-grey-600); }
+.is-active .vectro-module-icon { color: var(--vectro-black); }
+
+.vectro-module-name {
+	font-size: 13px;
+	font-weight: 700;
+	margin: 0 0 5px;
+	padding: 0;
+	color: var(--vectro-black);
+	border: none;
+}
+
+.vectro-module-desc {
+	font-size: 12px;
+	color: var(--vectro-grey-600);
+	line-height: 1.5;
+	margin: 0 0 10px;
+}
+
+.vectro-module-link {
+	font-size: 11px;
+	font-weight: 600;
+	color: var(--vectro-black);
+	text-decoration: none;
+}
+
+.vectro-module-link:hover { color: var(--vectro-blue); }
+
+/* ============================================================
+   Stats Row
+   ============================================================ */
+
+.vectro-stats-row {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 16px;
+}
+
+.vectro-stat-card {
+	background: var(--vectro-white);
+	border: 1px solid var(--vectro-grey-200);
+	border-radius: var(--vectro-radius);
+	padding: 18px;
+}
+
+.vectro-stat-value {
+	font-size: 26px;
+	font-weight: 700;
+	font-family: var(--vectro-mono);
+	margin-bottom: 4px;
+	color: var(--vectro-black);
+}
+
+.vectro-stat-value.is-good { color: var(--vectro-green); }
+.vectro-stat-value.is-warn { color: var(--vectro-amber); }
+
+.vectro-stat-label {
+	font-size: 11px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: .06em;
+	color: var(--vectro-grey-600);
+}
+
+.vectro-stat-meta { font-size: 11px; color: var(--vectro-grey-400); margin-top: 4px; }
+
+/* ============================================================
+   Cards
+   ============================================================ */
+
+.vectro-card {
+	background: var(--vectro-white);
+	border: 1px solid var(--vectro-grey-200);
+	border-radius: var(--vectro-radius);
+	margin-bottom: 16px;
+	overflow: hidden;
+}
+
+.vectro-card h3 {
+	font-size: 11px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: .08em;
+	color: var(--vectro-grey-600);
+	margin: 0;
+	padding: 10px 18px;
+	border-bottom: 1px solid var(--vectro-grey-200);
+	background: var(--vectro-grey-100);
+}
+
+
+/* ============================================================
+   Fields
+   ============================================================ */
+
+.vectro-field {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	padding: 11px 18px;
+	border-bottom: 1px solid var(--vectro-grey-100);
+	gap: 16px;
+}
+
+.vectro-field:last-child { border-bottom: none; }
+.vectro-field.is-blocked { opacity: .5; background: var(--vectro-grey-100); }
+
+.vectro-field-info { flex: 1; min-width: 0; }
+
+.vectro-field-info label,
+.vectro-field-info .vectro-field-label {
+	display: block;
+	font-weight: 600;
+	color: var(--vectro-black);
+	margin-bottom: 2px;
+	cursor: pointer;
+}
+
+.vectro-field-desc,
+.vectro-field-managed {
+	display: block;
+	font-size: 11px;
+	color: var(--vectro-grey-600);
+	line-height: 1.4;
+}
+
+.vectro-field-managed { font-style: italic; color: var(--vectro-amber); }
+
+.vectro-field-note {
+	display: block;
+	margin-top: 4px;
+	font-size: 11px;
+	line-height: 1.4;
+	color: var(--vectro-amber);
+}
+
+/* Toggle switch */
+.vectro-toggle { flex-shrink: 0; display: inline-flex; cursor: pointer; }
+.vectro-toggle input[type="checkbox"] { position: absolute; opacity: 0; width: 0; height: 0; }
+
+.vectro-toggle-track {
+	display: inline-block;
+	width: 38px;
+	height: 20px;
+	background: var(--vectro-grey-200);
+	border-radius: 10px;
+	position: relative;
+	transition: background .15s;
+}
+
+.vectro-toggle-track::after {
+	content: '';
+	position: absolute;
+	top: 3px; left: 3px;
+	width: 14px; height: 14px;
+	border-radius: 50%;
+	background: var(--vectro-white);
+	box-shadow: 0 1px 2px rgba(0,0,0,.2);
+	transition: left .15s;
+}
+
+.vectro-toggle input:checked + .vectro-toggle-track { background: var(--vectro-black); }
+.vectro-toggle input:checked + .vectro-toggle-track::after { left: 21px; }
+.vectro-toggle input:disabled + .vectro-toggle-track { opacity: .4; cursor: not-allowed; }
+
+.vectro-input-number {
+	width: 80px; padding: 5px 8px;
+	border: 1px solid var(--vectro-grey-200);
+	border-radius: var(--vectro-radius);
+	font-family: var(--vectro-mono); font-size: 13px;
+}
+
+.vectro-input-text {
+	width: 200px; padding: 5px 8px;
+	border: 1px solid var(--vectro-grey-200);
+	border-radius: var(--vectro-radius); font-size: 13px;
+}
+
+.vectro-input-select {
+	padding: 5px 8px;
+	border: 1px solid var(--vectro-grey-200);
+	border-radius: var(--vectro-radius);
+	font-size: 13px; background: var(--vectro-white);
+}
+
+.vectro-input-textarea {
+	width: 100%; max-width: 400px; padding: 6px 8px;
+	border: 1px solid var(--vectro-grey-200);
+	border-radius: var(--vectro-radius);
+	font-size: 12px; font-family: var(--vectro-font); resize: vertical;
+}
+
+/* ============================================================
+   Buttons
+   ============================================================ */
+
+.vectro-btn {
+	display: inline-flex; align-items: center; gap: 6px;
+	padding: 7px 14px;
+	font-size: 12px; font-weight: 600; font-family: var(--vectro-font);
+	border-radius: var(--vectro-radius);
+	border: 1px solid var(--vectro-grey-200);
+	background: var(--vectro-white); color: var(--vectro-black);
+	cursor: pointer; text-decoration: none;
+	transition: background .1s, border-color .1s; line-height: 1;
+}
+
+.vectro-btn:hover { background: var(--vectro-grey-100); }
+
+.vectro-btn-primary {
+	background: var(--vectro-black); color: var(--vectro-white);
+	border-color: var(--vectro-black);
+}
+
+.vectro-btn-primary:hover { background: var(--vectro-grey-800); }
+.vectro-btn-sm { padding: 5px 10px; font-size: 11px; }
+.vectro-btn-xs { padding: 3px 8px; font-size: 11px; }
+.vectro-btn-danger { color: var(--vectro-red); border-color: var(--vectro-red); }
+.vectro-btn-danger:hover { background: var(--vectro-red-light); }
+
+/* ============================================================
+   Save bar
+   ============================================================ */
+
+.vectro-save-bar {
+	display: flex; align-items: center; gap: 12px; padding: 16px 0;
+}
+
+.vectro-save-status { font-size: 12px; color: var(--vectro-grey-600); min-width: 80px; }
+.vectro-save-status.is-success { color: var(--vectro-green); }
+.vectro-save-status.is-error   { color: var(--vectro-red); }
+
+/* ============================================================
+   DB Stats Bar
+   ============================================================ */
+
+.vectro-db-stats {
+	display: flex; gap: 24px; flex-wrap: wrap;
+	padding: 14px 18px;
+	background: var(--vectro-white);
+	border: 1px solid var(--vectro-grey-200);
+	border-radius: var(--vectro-radius);
+	margin-bottom: 20px;
+}
+
+.vectro-db-stat { display: flex; flex-direction: column; }
+
+.vectro-db-stat-value {
+	font-size: 18px; font-weight: 700;
+	font-family: var(--vectro-mono); color: var(--vectro-black);
+}
+
+.vectro-db-stat-label {
+	font-size: 10px; text-transform: uppercase; letter-spacing: .06em;
+	color: var(--vectro-grey-600);
+}
+
+/* ============================================================
+   Security scan summary
+   ============================================================ */
+
+.vectro-scan-summary {
+	padding: 14px 18px; border-radius: var(--vectro-radius);
+	margin-bottom: 20px; border: 1px solid;
+}
+
+.vectro-scan-summary.is-good {
+	background: var(--vectro-green-light); border-color: var(--vectro-green); color: var(--vectro-green);
+}
+
+.vectro-scan-summary.is-warn {
+	background: var(--vectro-amber-light); border-color: var(--vectro-amber); color: var(--vectro-amber);
+}
+
+.vectro-issue-list { margin: 8px 0 0; padding-left: 18px; color: var(--vectro-black); }
+.vectro-issue-list li { font-size: 12px; margin-bottom: 4px; }
+
+/* ============================================================
+   Notices
+   ============================================================ */
+
+.vectro-notice {
+	padding: 10px 14px; border-radius: var(--vectro-radius);
+	margin-bottom: 20px; border-left: 3px solid;
+}
+
+.vectro-notice p { margin: 0; font-size: 13px; }
+
+.vectro-notice-info  { background: var(--vectro-blue-light);  border-color: var(--vectro-blue); }
+.vectro-notice-warn  { background: var(--vectro-amber-light); border-color: var(--vectro-amber); }
+.vectro-notice-error { background: var(--vectro-red-light);   border-color: var(--vectro-red); }
+
+/* ============================================================
+   "Available in Vectro Pro" listing (plain text, no icons)
+   ============================================================ */
+
+.vectro-pro-list { margin: 0; padding-left: 18px; list-style: disc; font-size: 13px; color: var(--vectro-grey-800); }
+.vectro-pro-list li { margin: 0 0 6px; }
+
+/* Maintenance page logo picker */
+.vectro-image-picker { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.vectro-image-preview img { max-height: 40px; width: auto; display: block; }
+
+.vectro-upgrade-prompt { font-size: 12px; margin-top: 20px; color: var(--vectro-grey-600); }
+.vectro-upgrade-prompt a { color: var(--vectro-black); font-weight: 600; }
+
+.vectro-pro-notice { font-size: 12px; color: var(--vectro-grey-600); margin-bottom: 20px; }
+.vectro-pro-notice a { color: var(--vectro-black); font-weight: 600; }
+
+/* ============================================================
+   Stat card run link
+   ============================================================ */
+
+.vectro-stat-value a.vectro-stat-run-link {
+	font-size: 13px;
+	font-family: var(--vectro-font);
+	font-weight: 600;
+	color: var(--vectro-black);
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.vectro-stat-value a.vectro-stat-run-link:hover { color: var(--vectro-blue); }
+
+/* ============================================================
+   Compatibility tab
+   ============================================================ */
+
+.vectro-compat-list { display: flex; flex-direction: column; gap: 16px; }
+
+.vectro-compat-item {
+	background: var(--vectro-white);
+	border: 1px solid var(--vectro-grey-200);
+	border-radius: var(--vectro-radius); overflow: hidden;
+}
+
+.vectro-compat-plugin {
+	display: flex; align-items: center; gap: 10px;
+	padding: 10px 18px;
+	background: var(--vectro-grey-100);
+	border-bottom: 1px solid var(--vectro-grey-200);
+}
+
+.vectro-compat-plugin-link {
+	font-weight: 700;
+	color: var(--vectro-black);
+	text-decoration: none;
+}
+
+.vectro-compat-plugin-link:hover { text-decoration: underline; color: var(--vectro-blue); }
+
+.vectro-compat-tag {
+	font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em;
+	background: var(--vectro-green); color: var(--vectro-white);
+	padding: 2px 6px; border-radius: var(--vectro-radius);
+}
+
+.vectro-compat-features { list-style: none; margin: 0; padding: 0; }
+
+.vectro-compat-feature {
+	display: flex; align-items: center; gap: 12px;
+	padding: 8px 18px;
+	border-bottom: 1px solid var(--vectro-grey-100);
+	font-size: 12px;
+}
+
+.vectro-compat-feature:last-child { border-bottom: none; }
+.vectro-compat-feature > span:first-child { flex: 1; font-weight: 500; }
+
+.vectro-compat-status { font-size: 11px; color: var(--vectro-grey-400); font-style: italic; }
+.vectro-compat-status.is-override { color: var(--vectro-green); font-style: normal; font-weight: 600; }
+
+/* ============================================================
+   Logs tab
+   ============================================================ */
+
+.vectro-log-filters { margin-bottom: 16px; }
+.vectro-log-filters form { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+.vectro-log-table-wrap { overflow-x: auto; }
+
+.vectro-log-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+
+.vectro-log-table th,
+.vectro-log-table td {
+	text-align: left; padding: 8px 12px;
+	border-bottom: 1px solid var(--vectro-grey-200);
+}
+
+.vectro-log-table th {
+	font-size: 11px; font-weight: 700; text-transform: uppercase;
+	letter-spacing: .06em; color: var(--vectro-grey-600);
+	background: var(--vectro-grey-100);
+}
+
+.vectro-log-empty { text-align: center; color: var(--vectro-grey-400); padding: 24px 12px; font-size: 13px; }
+
+.vectro-log-time { font-family: var(--vectro-mono); white-space: nowrap; color: var(--vectro-grey-600); }
+
+.vectro-log-module {
+	font-family: var(--vectro-mono); font-size: 11px;
+	background: var(--vectro-grey-200); padding: 2px 5px;
+	border-radius: var(--vectro-radius);
+}
+
+.vectro-log-level {
+	font-size: 10px; font-weight: 700; text-transform: uppercase;
+	letter-spacing: .04em; padding: 2px 6px; border-radius: var(--vectro-radius);
+}
+
+.vectro-level-info    { background: var(--vectro-blue-light);  color: var(--vectro-blue); }
+.vectro-level-warning { background: var(--vectro-amber-light); color: var(--vectro-amber); }
+.vectro-level-error   { background: var(--vectro-red-light);   color: var(--vectro-red); }
+
+/* ============================================================
+   Debug log viewer
+   ============================================================ */
+
+.vectro-debug-log-toolbar { padding: 10px 18px; border-bottom: 1px solid var(--vectro-grey-200); }
+
+.vectro-debug-log {
+	font-family: var(--vectro-mono); font-size: 11px; line-height: 1.6;
+	padding: 14px 18px; margin: 0;
+	max-height: 400px; overflow-y: auto;
+	white-space: pre-wrap; word-break: break-all;
+	color: var(--vectro-grey-800); background: var(--vectro-grey-100);
+}
+
+/* ============================================================
+   Inline result + empty state
+   ============================================================ */
+
+.vectro-inline-result {
+	padding: 10px 14px;
+	background: var(--vectro-green-light); border: 1px solid var(--vectro-green);
+	border-radius: var(--vectro-radius); margin-bottom: 16px;
+	font-size: 12px; color: var(--vectro-black);
+}
+
+.vectro-empty {
+	padding: 24px; text-align: center; color: var(--vectro-grey-400);
+	font-size: 13px; background: var(--vectro-grey-100); border-radius: var(--vectro-radius);
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+
+@media (max-width: 680px) {
+	.vectro-header       { flex-direction: column; align-items: flex-start; }
+	.vectro-stats-row    { grid-template-columns: 1fr 1fr; }
+	.vectro-module-grid  { grid-template-columns: 1fr 1fr; }
+	.vectro-field        { flex-wrap: wrap; }
+}
+
+@media (max-width: 400px) {
+	.vectro-stats-row   { grid-template-columns: 1fr; }
+	.vectro-module-grid { grid-template-columns: 1fr; }
+}

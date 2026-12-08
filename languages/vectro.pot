@@ -1,0 +1,1234 @@
+# Copyright (C) 2026 Wonda Nation Solutions
+# This file is distributed under the GPL v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Vectro: Modular Site Management 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/vectro\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-24T11:52:16+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: vectro\n"
+
+#. Plugin Name of the plugin
+#: vectro.php
+msgid "Vectro: Modular Site Management"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: vectro.php
+msgid "https://wpvectro.com"
+msgstr ""
+
+#. Description of the plugin
+#: vectro.php
+msgid "Modular WordPress site management: security, performance, and maintenance in one lightweight plugin. Disabled modules load zero code."
+msgstr ""
+
+#. Author of the plugin
+#: vectro.php
+msgid "Wonda Nation Solutions"
+msgstr ""
+
+#. Author URI of the plugin
+#: vectro.php
+msgid "https://wondanation.com"
+msgstr ""
+
+#: admin/class-vectro-admin.php:64
+#: admin/class-vectro-admin.php:65
+#: admin/class-vectro-admin.php:218
+msgid "Vectro"
+msgstr ""
+
+#: admin/class-vectro-admin.php:75
+#: admin/class-vectro-admin.php:76
+#: admin/class-vectro-admin.php:224
+msgid "Dashboard"
+msgstr ""
+
+#: admin/class-vectro-admin.php:121
+msgid "Vectro:"
+msgstr ""
+
+#. translators: %d: number of detected plugins with overlapping features
+#: admin/class-vectro-admin.php:125
+#, php-format
+msgid "Detected %d plugin with overlapping features and adjusted automatically."
+msgid_plural "Detected %d plugins with overlapping features and adjusted automatically."
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/class-vectro-admin.php:135
+msgid "View details →"
+msgstr ""
+
+#: admin/class-vectro-admin.php:184
+msgid "Saving…"
+msgstr ""
+
+#: admin/class-vectro-admin.php:185
+msgid "Saved."
+msgstr ""
+
+#: admin/class-vectro-admin.php:186
+msgid "Error. Please try again."
+msgstr ""
+
+#: admin/class-vectro-admin.php:187
+msgid "Running…"
+msgstr ""
+
+#: admin/class-vectro-admin.php:188
+msgid "Clear all activity logs?"
+msgstr ""
+
+#: admin/class-vectro-admin.php:203
+msgid "You do not have permission to access this page."
+msgstr ""
+
+#: admin/class-vectro-admin.php:221
+msgid "Vectro navigation"
+msgstr ""
+
+#: admin/class-vectro-admin.php:225
+#: admin/class-vectro-admin.php:410
+#: core/class-vectro-core.php:149
+msgid "Security"
+msgstr ""
+
+#: admin/class-vectro-admin.php:226
+#: admin/class-vectro-admin.php:531
+#: core/class-vectro-core.php:158
+msgid "Performance"
+msgstr ""
+
+#: admin/class-vectro-admin.php:227
+#: admin/class-vectro-admin.php:673
+#: core/class-vectro-core.php:167
+#: modules/maintenance/class-vectro-maintenance.php:321
+msgid "Maintenance"
+msgstr ""
+
+#: admin/class-vectro-admin.php:228
+#: admin/class-vectro-admin.php:876
+msgid "Compatibility"
+msgstr ""
+
+#: admin/class-vectro-admin.php:229
+msgid "Logs"
+msgstr ""
+
+#: admin/class-vectro-admin.php:294
+msgid "Modules"
+msgstr ""
+
+#: admin/class-vectro-admin.php:295
+msgid "Enable or disable modules. Disabled modules load zero code."
+msgstr ""
+
+#: admin/class-vectro-admin.php:312
+msgid "Disable module"
+msgstr ""
+
+#: admin/class-vectro-admin.php:312
+msgid "Enable module"
+msgstr ""
+
+#: admin/class-vectro-admin.php:328
+msgid "Configure →"
+msgstr ""
+
+#: admin/class-vectro-admin.php:341
+msgid "Run scan"
+msgstr ""
+
+#: admin/class-vectro-admin.php:344
+msgid "Security Score"
+msgstr ""
+
+#. translators: %s: time ago
+#: admin/class-vectro-admin.php:350
+#, php-format
+msgid "Last scan: %s ago"
+msgstr ""
+
+#: admin/class-vectro-admin.php:365
+msgid "Active Modules"
+msgstr ""
+
+#. translators: %s: time difference, e.g. "5 minutes"
+#: admin/class-vectro-admin.php:375
+#, php-format
+msgid "%s ago"
+msgstr ""
+
+#: admin/class-vectro-admin.php:379
+msgid "Never"
+msgstr ""
+
+#: admin/class-vectro-admin.php:382
+#: admin/class-vectro-admin.php:558
+msgid "Last Cleanup"
+msgstr ""
+
+#: admin/class-vectro-admin.php:412
+msgid "Run Scan Now"
+msgstr ""
+
+#: admin/class-vectro-admin.php:426
+msgid "No issues found."
+msgstr ""
+
+#: admin/class-vectro-admin.php:434
+msgid "Login Protection"
+msgstr ""
+
+#: admin/class-vectro-admin.php:436
+msgid "Limit Login Attempts"
+msgstr ""
+
+#: admin/class-vectro-admin.php:436
+msgid "Block IPs after repeated failed login attempts."
+msgstr ""
+
+#: admin/class-vectro-admin.php:437
+msgid "Max Attempts"
+msgstr ""
+
+#: admin/class-vectro-admin.php:437
+msgid "Number of failed attempts before lockout."
+msgstr ""
+
+#: admin/class-vectro-admin.php:438
+msgid "Lockout Duration (minutes)"
+msgstr ""
+
+#: admin/class-vectro-admin.php:438
+msgid "How long to block the IP after too many attempts."
+msgstr ""
+
+#: admin/class-vectro-admin.php:439
+msgid "Custom Login URL"
+msgstr ""
+
+#: admin/class-vectro-admin.php:439
+msgid "Hide wp-login.php behind a custom URL slug."
+msgstr ""
+
+#: admin/class-vectro-admin.php:440
+msgid "Login URL Slug"
+msgstr ""
+
+#: admin/class-vectro-admin.php:440
+msgid "e.g. \"my-login\" → yoursite.com/my-login. Lowercase letters, numbers and hyphens, at least 4 characters; not a WordPress path or an existing page, post or term slug."
+msgstr ""
+
+#: admin/class-vectro-admin.php:444
+msgid "Custom Login URL is unavailable: your site uses plain permalinks, so the web server would never pass the custom URL to WordPress. Choose any structure except \"Plain\" under Settings → Permalinks to use it."
+msgstr ""
+
+#: admin/class-vectro-admin.php:450
+msgid "VECTRO_DISABLE_LOGIN_URL is set in wp-config.php, so the custom login URL is off and wp-login.php works normally. Remove the constant to turn it back on."
+msgstr ""
+
+#: admin/class-vectro-admin.php:453
+msgid "Hide Login Error Messages"
+msgstr ""
+
+#: admin/class-vectro-admin.php:453
+msgid "Replaces specific username/password error messages with a generic one so attackers can't confirm whether a username exists."
+msgstr ""
+
+#: admin/class-vectro-admin.php:458
+msgid "Hardening"
+msgstr ""
+
+#: admin/class-vectro-admin.php:460
+msgid "Disable XML-RPC"
+msgstr ""
+
+#: admin/class-vectro-admin.php:460
+msgid "Block all XML-RPC requests (403), and remove the X-Pingback header and RSD/pingback links."
+msgstr ""
+
+#: admin/class-vectro-admin.php:461
+msgid "Disable File Editor"
+msgstr ""
+
+#: admin/class-vectro-admin.php:461
+msgid "Remove the theme/plugin file editor from wp-admin."
+msgstr ""
+
+#: admin/class-vectro-admin.php:462
+msgid "Hide WordPress Version"
+msgstr ""
+
+#: admin/class-vectro-admin.php:462
+msgid "Removes version from generator tag and asset query strings."
+msgstr ""
+
+#: admin/class-vectro-admin.php:463
+msgid "Security Headers"
+msgstr ""
+
+#: admin/class-vectro-admin.php:463
+msgid "Adds X-Frame-Options, X-Content-Type-Options, XSS protection, Referrer-Policy, and Permissions-Policy."
+msgstr ""
+
+#: admin/class-vectro-admin.php:464
+msgid "Block Author Enumeration"
+msgstr ""
+
+#: admin/class-vectro-admin.php:464
+msgid "Redirects ?author=N requests to prevent user discovery."
+msgstr ""
+
+#: admin/class-vectro-admin.php:465
+msgid "Restrict REST API"
+msgstr ""
+
+#: admin/class-vectro-admin.php:465
+msgid "Require authentication for all REST API requests."
+msgstr ""
+
+#: admin/class-vectro-admin.php:470
+msgid "Alerts & Scan"
+msgstr ""
+
+#: admin/class-vectro-admin.php:472
+msgid "Email Alerts"
+msgstr ""
+
+#: admin/class-vectro-admin.php:472
+msgid "Send email on lockouts and administrator logins."
+msgstr ""
+
+#: admin/class-vectro-admin.php:473
+msgid "Alert Email"
+msgstr ""
+
+#: admin/class-vectro-admin.php:473
+msgid "Leave blank to use the site admin email address."
+msgstr ""
+
+#: admin/class-vectro-admin.php:474
+msgid "Daily Security Scan"
+msgstr ""
+
+#: admin/class-vectro-admin.php:474
+msgid "Automatically scan and score your site every day."
+msgstr ""
+
+#: admin/class-vectro-admin.php:481
+msgid "Two-factor authentication (email code for admin users)"
+msgstr ""
+
+#: admin/class-vectro-admin.php:482
+msgid "File change monitoring (detect unauthorised modifications)"
+msgstr ""
+
+#: admin/class-vectro-admin.php:483
+msgid "Malware scanner (signature-based core/theme/plugin scan)"
+msgstr ""
+
+#: admin/class-vectro-admin.php:484
+msgid "IP blocklist / allowlist (manual IP management)"
+msgstr ""
+
+#: admin/class-vectro-admin.php:485
+msgid "Country blocking via GeoIP"
+msgstr ""
+
+#: admin/class-vectro-admin.php:486
+msgid "Login activity log (full history with details)"
+msgstr ""
+
+#: admin/class-vectro-admin.php:487
+msgid "Password strength enforcement"
+msgstr ""
+
+#: admin/class-vectro-admin.php:488
+msgid "Login page customiser (logo, colours, background)"
+msgstr ""
+
+#: admin/class-vectro-admin.php:496
+msgid "Save Security Settings"
+msgstr ""
+
+#: admin/class-vectro-admin.php:533
+msgid "Run Cleanup Now"
+msgstr ""
+
+#: admin/class-vectro-admin.php:541
+msgid "Revisions"
+msgstr ""
+
+#: admin/class-vectro-admin.php:542
+msgid "Auto-drafts"
+msgstr ""
+
+#: admin/class-vectro-admin.php:543
+msgid "Trashed"
+msgstr ""
+
+#: admin/class-vectro-admin.php:544
+msgid "Spam"
+msgstr ""
+
+#: admin/class-vectro-admin.php:545
+msgid "Transients"
+msgstr ""
+
+#: admin/class-vectro-admin.php:546
+msgid "DB Size"
+msgstr ""
+
+#: admin/class-vectro-admin.php:557
+msgid "ago"
+msgstr ""
+
+#: admin/class-vectro-admin.php:568
+msgid "Database Cleanup"
+msgstr ""
+
+#: admin/class-vectro-admin.php:570
+msgid "Clean Post Revisions"
+msgstr ""
+
+#: admin/class-vectro-admin.php:571
+msgid "Revisions to Keep"
+msgstr ""
+
+#: admin/class-vectro-admin.php:571
+msgid "0 = delete all revisions."
+msgstr ""
+
+#: admin/class-vectro-admin.php:572
+msgid "Clean Auto-drafts"
+msgstr ""
+
+#: admin/class-vectro-admin.php:573
+msgid "Clean Trashed Posts"
+msgstr ""
+
+#: admin/class-vectro-admin.php:574
+msgid "Clean Spam Comments"
+msgstr ""
+
+#: admin/class-vectro-admin.php:575
+msgid "Clean Trashed Comments"
+msgstr ""
+
+#: admin/class-vectro-admin.php:576
+msgid "Clean Expired Transients"
+msgstr ""
+
+#: admin/class-vectro-admin.php:577
+msgid "Optimise Database Tables"
+msgstr ""
+
+#: admin/class-vectro-admin.php:577
+msgid "Runs OPTIMIZE TABLE on all WordPress tables."
+msgstr ""
+
+#: admin/class-vectro-admin.php:578
+msgid "Scheduled Auto-cleanup"
+msgstr ""
+
+#: admin/class-vectro-admin.php:581
+msgid "Cleanup Frequency"
+msgstr ""
+
+#: admin/class-vectro-admin.php:585
+msgid "Daily"
+msgstr ""
+
+#: admin/class-vectro-admin.php:586
+msgid "Weekly"
+msgstr ""
+
+#: admin/class-vectro-admin.php:593
+msgid "Asset Optimisation"
+msgstr ""
+
+#: admin/class-vectro-admin.php:595
+msgid "Disable WordPress Emojis"
+msgstr ""
+
+#: admin/class-vectro-admin.php:595
+msgid "Removes the emoji detection script (~10 KB)."
+msgstr ""
+
+#: admin/class-vectro-admin.php:596
+msgid "Disable oEmbed / Embeds"
+msgstr ""
+
+#: admin/class-vectro-admin.php:596
+msgid "Removes the wp-embed.js script."
+msgstr ""
+
+#: admin/class-vectro-admin.php:599
+msgid "Remove Query Strings"
+msgstr ""
+
+#: admin/class-vectro-admin.php:600
+msgid "Removes ?ver= from CSS and JS asset URLs."
+msgstr ""
+
+#: admin/class-vectro-admin.php:603
+msgid "Stops browsers from getting updated CSS and JavaScript after updates. Only use this if you have a specific reason."
+msgstr ""
+
+#: admin/class-vectro-admin.php:605
+msgid "Defer JavaScript"
+msgstr ""
+
+#: admin/class-vectro-admin.php:605
+msgid "Adds defer attribute to script tags (excludes jQuery)."
+msgstr ""
+
+#: admin/class-vectro-admin.php:606
+msgid "Disable Dashicons (Frontend)"
+msgstr ""
+
+#: admin/class-vectro-admin.php:606
+msgid "Removes Dashicons CSS for non-logged-in visitors."
+msgstr ""
+
+#: admin/class-vectro-admin.php:607
+msgid "Remove RSD Link"
+msgstr ""
+
+#: admin/class-vectro-admin.php:608
+msgid "Remove WLW Manifest"
+msgstr ""
+
+#: admin/class-vectro-admin.php:609
+msgid "Remove Shortlink"
+msgstr ""
+
+#: admin/class-vectro-admin.php:610
+msgid "Remove RSS Feed Links"
+msgstr ""
+
+#: admin/class-vectro-admin.php:615
+msgid "Media & Heartbeat"
+msgstr ""
+
+#: admin/class-vectro-admin.php:617
+msgid "Lazy Load Images"
+msgstr ""
+
+#: admin/class-vectro-admin.php:617
+msgid "Adds native loading=\"lazy\" to images."
+msgstr ""
+
+#: admin/class-vectro-admin.php:618
+msgid "Lazy Load iFrames"
+msgstr ""
+
+#: admin/class-vectro-admin.php:618
+msgid "Adds native loading=\"lazy\" to iframes in content."
+msgstr ""
+
+#: admin/class-vectro-admin.php:619
+msgid "Heartbeat Control"
+msgstr ""
+
+#: admin/class-vectro-admin.php:619
+msgid "Reduce the admin heartbeat interval to save server resources."
+msgstr ""
+
+#: admin/class-vectro-admin.php:620
+msgid "Heartbeat Interval (seconds)"
+msgstr ""
+
+#: admin/class-vectro-admin.php:620
+msgid "Default is 60 s. Minimum is 15 s (the WordPress floor)."
+msgstr ""
+
+#: admin/class-vectro-admin.php:621
+msgid "Disable Heartbeat on Frontend"
+msgstr ""
+
+#: admin/class-vectro-admin.php:621
+msgid "Completely disables heartbeat for site visitors."
+msgstr ""
+
+#: admin/class-vectro-admin.php:628
+msgid "Minify HTML output"
+msgstr ""
+
+#: admin/class-vectro-admin.php:629
+msgid "Minify inline CSS and JS"
+msgstr ""
+
+#: admin/class-vectro-admin.php:630
+msgid "Preload key assets (fonts, critical CSS)"
+msgstr ""
+
+#: admin/class-vectro-admin.php:631
+msgid "DNS prefetch for external resources"
+msgstr ""
+
+#: admin/class-vectro-admin.php:632
+msgid "Serve Google Fonts locally"
+msgstr ""
+
+#: admin/class-vectro-admin.php:633
+msgid "WooCommerce script/style optimisation (shop pages only)"
+msgstr ""
+
+#: admin/class-vectro-admin.php:634
+msgid "Disable cart fragments on non-shop pages"
+msgstr ""
+
+#: admin/class-vectro-admin.php:642
+msgid "Save Performance Settings"
+msgstr ""
+
+#: admin/class-vectro-admin.php:678
+msgid "Auto-updates"
+msgstr ""
+
+#: admin/class-vectro-admin.php:682
+msgid "Core Updates"
+msgstr ""
+
+#: admin/class-vectro-admin.php:683
+msgid "Controls WordPress core automatic updates. Leave on \"Use WordPress's setting\" to let WordPress decide."
+msgstr ""
+
+#: admin/class-vectro-admin.php:686
+msgid "Use WordPress's setting"
+msgstr ""
+
+#: admin/class-vectro-admin.php:687
+msgid "Disabled"
+msgstr ""
+
+#: admin/class-vectro-admin.php:688
+msgid "Minor only"
+msgstr ""
+
+#: admin/class-vectro-admin.php:689
+msgid "Major + minor"
+msgstr ""
+
+#: admin/class-vectro-admin.php:692
+msgid "Update Summary Emails"
+msgstr ""
+
+#: admin/class-vectro-admin.php:692
+msgid "Receive a summary email after automatic updates complete."
+msgstr ""
+
+#: admin/class-vectro-admin.php:697
+msgid "Plugin Auto-updates"
+msgstr ""
+
+#: admin/class-vectro-admin.php:698
+msgid "These read and write the same auto-update settings as the Plugins screen — there is only one place this decision is made."
+msgstr ""
+
+#: admin/class-vectro-admin.php:704
+msgid "No plugins installed."
+msgstr ""
+
+#: admin/class-vectro-admin.php:732
+msgid "Theme Auto-updates"
+msgstr ""
+
+#: admin/class-vectro-admin.php:733
+msgid "These read and write the same auto-update settings as the Themes screen — there is only one place this decision is made."
+msgstr ""
+
+#: admin/class-vectro-admin.php:739
+msgid "No themes installed."
+msgstr ""
+
+#: admin/class-vectro-admin.php:767
+msgid "Maintenance Mode"
+msgstr ""
+
+#: admin/class-vectro-admin.php:769
+msgid "Enable Maintenance Mode"
+msgstr ""
+
+#: admin/class-vectro-admin.php:769
+msgid "Show a 503 page to non-admin visitors while the site is being updated."
+msgstr ""
+
+#: admin/class-vectro-admin.php:772
+msgid "Page Heading"
+msgstr ""
+
+#. translators: shown as placeholder hint for the heading field
+#: admin/class-vectro-admin.php:774
+msgid "Large heading on the maintenance page. Default: \"Back shortly.\""
+msgstr ""
+
+#: admin/class-vectro-admin.php:779
+msgid "Description"
+msgstr ""
+
+#: admin/class-vectro-admin.php:780
+msgid "Body text shown below the heading. Default: \"We're making improvements…\""
+msgstr ""
+
+#: admin/class-vectro-admin.php:785
+msgid "Estimated Time"
+msgstr ""
+
+#: admin/class-vectro-admin.php:786
+msgid "Shown next to \"Estimated:\" in the progress bar row. Default: \"a few minutes\""
+msgstr ""
+
+#: admin/class-vectro-admin.php:789
+msgid "Show Progress Bar"
+msgstr ""
+
+#: admin/class-vectro-admin.php:789
+msgid "Display the animated progress bar and estimated time row."
+msgstr ""
+
+#: admin/class-vectro-admin.php:790
+msgid "Maintenance Page Logo"
+msgstr ""
+
+#: admin/class-vectro-admin.php:790
+msgid "Shown on the maintenance page instead of the site logo or the Vectro fallback."
+msgstr ""
+
+#: admin/class-vectro-admin.php:795
+msgid "Site Tweaks"
+msgstr ""
+
+#: admin/class-vectro-admin.php:797
+msgid "Disable Comments Globally"
+msgstr ""
+
+#: admin/class-vectro-admin.php:797
+msgid "Closes all comment forms, hides existing comments, and removes the Comments menu."
+msgstr ""
+
+#: admin/class-vectro-admin.php:802
+msgid "Debug Log"
+msgstr ""
+
+#: admin/class-vectro-admin.php:806
+msgid "Clear Debug Log"
+msgstr ""
+
+#: admin/class-vectro-admin.php:811
+msgid "No debug.log file found in wp-content/. Enable WP_DEBUG_LOG in wp-config.php to start one."
+msgstr ""
+
+#: admin/class-vectro-admin.php:818
+msgid "Scheduled database backups"
+msgstr ""
+
+#: admin/class-vectro-admin.php:819
+msgid "Full file + database backups"
+msgstr ""
+
+#: admin/class-vectro-admin.php:820
+msgid "Backup to cloud storage (Google Drive, Dropbox, S3)"
+msgstr ""
+
+#: admin/class-vectro-admin.php:821
+msgid "Uptime monitoring (self-ping with configurable interval)"
+msgstr ""
+
+#: admin/class-vectro-admin.php:822
+msgid "Downtime email / SMS alerts"
+msgstr ""
+
+#: admin/class-vectro-admin.php:823
+msgid "Safe mode (disable all plugins via secret URL)"
+msgstr ""
+
+#: admin/class-vectro-admin.php:830
+msgid "Save Maintenance Settings"
+msgstr ""
+
+#: admin/class-vectro-admin.php:878
+msgid "When Vectro detects a plugin that handles the same feature, it automatically disables its own version to prevent conflicts. You can override any auto-adjustment below."
+msgstr ""
+
+#: admin/class-vectro-admin.php:883
+msgid "No conflicts detected. All features are active."
+msgstr ""
+
+#: admin/class-vectro-admin.php:898
+msgid "Active"
+msgstr ""
+
+#: admin/class-vectro-admin.php:912
+msgid "Force-enabled"
+msgstr ""
+
+#. translators: %s: plugin name, e.g. "Wordfence Security"
+#: admin/class-vectro-admin.php:917
+#: admin/class-vectro-admin.php:1054
+#, php-format
+msgid "Managed by %s"
+msgstr ""
+
+#: admin/class-vectro-admin.php:928
+msgid "Revert"
+msgstr ""
+
+#: admin/class-vectro-admin.php:928
+msgid "Force Enable"
+msgstr ""
+
+#: admin/class-vectro-admin.php:942
+msgid "never"
+msgstr ""
+
+#. translators: %s: scan time
+#: admin/class-vectro-admin.php:945
+#, php-format
+msgid "Last scan: %s"
+msgstr ""
+
+#: admin/class-vectro-admin.php:970
+msgid "Activity Log"
+msgstr ""
+
+#: admin/class-vectro-admin.php:972
+msgid "Clear Logs"
+msgstr ""
+
+#: admin/class-vectro-admin.php:975
+msgid "Last 100 entries from all active modules. Stored in wp_options (max 200)."
+msgstr ""
+
+#: admin/class-vectro-admin.php:982
+msgid "All modules"
+msgstr ""
+
+#: admin/class-vectro-admin.php:988
+msgid "All levels"
+msgstr ""
+
+#: admin/class-vectro-admin.php:989
+msgid "Info"
+msgstr ""
+
+#: admin/class-vectro-admin.php:990
+msgid "Warning"
+msgstr ""
+
+#: admin/class-vectro-admin.php:991
+msgid "Error"
+msgstr ""
+
+#: admin/class-vectro-admin.php:993
+msgid "Filter"
+msgstr ""
+
+#: admin/class-vectro-admin.php:1001
+msgid "Time"
+msgstr ""
+
+#: admin/class-vectro-admin.php:1002
+msgid "Module"
+msgstr ""
+
+#: admin/class-vectro-admin.php:1003
+msgid "Message"
+msgstr ""
+
+#: admin/class-vectro-admin.php:1004
+msgid "Level"
+msgstr ""
+
+#: admin/class-vectro-admin.php:1009
+msgid "No log entries found."
+msgstr ""
+
+#: admin/class-vectro-admin.php:1225
+msgid "Choose Image"
+msgstr ""
+
+#: admin/class-vectro-admin.php:1233
+msgid "Remove"
+msgstr ""
+
+#: admin/class-vectro-admin.php:1260
+msgid "Pro Features"
+msgstr ""
+
+#: admin/class-vectro-admin.php:1262
+msgid "Configure Pro Features →"
+msgstr ""
+
+#: admin/class-vectro-admin.php:1270
+msgid "Available in Vectro Pro"
+msgstr ""
+
+#. translators: %s: module name
+#: admin/class-vectro-admin.php:1294
+#, php-format
+msgid "The %s module is disabled."
+msgstr ""
+
+#: admin/class-vectro-admin.php:1298
+msgid "Enable it on the Dashboard →"
+msgstr ""
+
+#: admin/class-vectro-admin.php:1329
+#: admin/class-vectro-admin.php:1366
+msgid "Too many requests. Please wait a moment."
+msgstr ""
+
+#: admin/class-vectro-admin.php:1338
+#: admin/class-vectro-admin.php:1372
+msgid "No module specified."
+msgstr ""
+
+#: admin/class-vectro-admin.php:1347
+msgid "Unknown module."
+msgstr ""
+
+#: admin/class-vectro-admin.php:1421
+msgid "Enter a login URL slug before turning on Custom Login URL."
+msgstr ""
+
+#: admin/class-vectro-admin.php:1430
+msgid "Custom Login URL needs pretty permalinks. Choose any structure except \"Plain\" under Settings → Permalinks, then turn it on again."
+msgstr ""
+
+#: admin/class-vectro-admin.php:1461
+msgid "Settings saved."
+msgstr ""
+
+#: admin/class-vectro-admin.php:1497
+msgid "Performance module not active."
+msgstr ""
+
+#: admin/class-vectro-admin.php:1514
+msgid "Security module not active."
+msgstr ""
+
+#: admin/class-vectro-admin.php:1535
+msgid "Invalid feature key."
+msgstr ""
+
+#: admin/class-vectro-admin.php:1563
+msgid "Maintenance module not active."
+msgstr ""
+
+#: admin/class-vectro-admin.php:1570
+msgid "Could not clear the debug log."
+msgstr ""
+
+#: core/class-vectro-core.php:150
+msgid "Login protection, hardening, security headers, author enumeration blocking, and daily security scan."
+msgstr ""
+
+#: core/class-vectro-core.php:159
+msgid "Database cleanup, asset optimisation, lazy loading, heartbeat control, and header cleanup."
+msgstr ""
+
+#: core/class-vectro-core.php:168
+msgid "Auto-update manager, maintenance mode, disable comments, and debug log viewer."
+msgstr ""
+
+#: core/class-vectro-core.php:497
+msgid "Settings"
+msgstr ""
+
+#: core/class-vectro-pro-bridge.php:67
+msgid "More features for this module are available in Vectro Pro."
+msgstr ""
+
+#: core/class-vectro-pro-bridge.php:80
+msgid "Site Setup and Diagnostics modules are available in Vectro Pro."
+msgstr ""
+
+#: core/class-vectro-pro-bridge.php:82
+msgid "Learn more"
+msgstr ""
+
+#: core/class-vectro-selfguard.php:54
+#: core/class-vectro-selfguard.php:71
+msgid "Security check failed."
+msgstr ""
+
+#: core/class-vectro-selfguard.php:58
+#: core/class-vectro-selfguard.php:75
+msgid "Insufficient permissions."
+msgstr ""
+
+#. translators: %s: site name
+#: modules/maintenance/class-vectro-maintenance.php:143
+#, php-format
+msgid "[Vectro] Auto-update summary for %s"
+msgstr ""
+
+#. translators: %s: site URL
+#: modules/maintenance/class-vectro-maintenance.php:150
+#, php-format
+msgid "Automatic update summary for %s"
+msgstr ""
+
+#. translators: %s: WordPress component name, e.g. "WordPress Core"
+#: modules/maintenance/class-vectro-maintenance.php:160
+#, php-format
+msgid "  Core: %s updated successfully."
+msgstr ""
+
+#: modules/maintenance/class-vectro-maintenance.php:162
+msgid "  Core: WordPress updated successfully."
+msgstr ""
+
+#: modules/maintenance/class-vectro-maintenance.php:169
+msgid "Plugins:"
+msgstr ""
+
+#: modules/maintenance/class-vectro-maintenance.php:171
+msgid "Unknown plugin"
+msgstr ""
+
+#: modules/maintenance/class-vectro-maintenance.php:172
+#: modules/maintenance/class-vectro-maintenance.php:182
+msgid "FAILED"
+msgstr ""
+
+#: modules/maintenance/class-vectro-maintenance.php:172
+#: modules/maintenance/class-vectro-maintenance.php:182
+msgid "updated"
+msgstr ""
+
+#: modules/maintenance/class-vectro-maintenance.php:179
+msgid "Themes:"
+msgstr ""
+
+#: modules/maintenance/class-vectro-maintenance.php:181
+msgid "Unknown theme"
+msgstr ""
+
+#. translators: Maintenance page default heading.
+#: modules/maintenance/class-vectro-maintenance.php:245
+msgid "Back shortly."
+msgstr ""
+
+#. translators: Maintenance page default description.
+#: modules/maintenance/class-vectro-maintenance.php:250
+msgid "We're making improvements to keep things running smoothly. This won't take long."
+msgstr ""
+
+#. translators: Maintenance page default estimated time.
+#: modules/maintenance/class-vectro-maintenance.php:255
+msgid "a few minutes"
+msgstr ""
+
+#: modules/maintenance/class-vectro-maintenance.php:340
+msgid "Scheduled Maintenance"
+msgstr ""
+
+#: modules/maintenance/class-vectro-maintenance.php:353
+msgid "In progress"
+msgstr ""
+
+#. translators: %s: estimated time, e.g. "a few minutes"
+#: modules/maintenance/class-vectro-maintenance.php:359
+#, php-format
+msgid "Estimated: %s"
+msgstr ""
+
+#. translators: %d: number deleted
+#: modules/performance/class-vectro-performance.php:456
+#, php-format
+msgid "%d revision deleted."
+msgid_plural "%d revisions deleted."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of auto-drafts deleted
+#: modules/performance/class-vectro-performance.php:467
+#, php-format
+msgid "%d auto-draft deleted."
+msgid_plural "%d auto-drafts deleted."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of trashed posts deleted
+#: modules/performance/class-vectro-performance.php:478
+#, php-format
+msgid "%d trashed post deleted."
+msgid_plural "%d trashed posts deleted."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of spam comments deleted
+#: modules/performance/class-vectro-performance.php:486
+#, php-format
+msgid "%d spam comment deleted."
+msgid_plural "%d spam comments deleted."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of trashed comments deleted
+#: modules/performance/class-vectro-performance.php:494
+#, php-format
+msgid "%d trashed comment deleted."
+msgid_plural "%d trashed comments deleted."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of expired transients deleted
+#: modules/performance/class-vectro-performance.php:507
+#, php-format
+msgid "%d expired transient cleaned."
+msgid_plural "%d expired transients cleaned."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of orphaned meta rows deleted
+#: modules/performance/class-vectro-performance.php:518
+#, php-format
+msgid "%d orphaned meta row deleted."
+msgid_plural "%d orphaned meta rows deleted."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of database tables optimised
+#: modules/performance/class-vectro-performance.php:538
+#, php-format
+msgid "%d table optimised."
+msgid_plural "%d tables optimised."
+msgstr[0] ""
+msgstr[1] ""
+
+#: modules/performance/class-vectro-performance.php:590
+msgid "N/A"
+msgstr ""
+
+#. translators: %s: time remaining
+#: modules/security/class-vectro-security.php:227
+#, php-format
+msgid "<strong>Error:</strong> Too many failed attempts. Try again in %s."
+msgstr ""
+
+#: modules/security/class-vectro-security.php:251
+msgid "Too many failed login attempts"
+msgstr ""
+
+#. translators: %s: site name
+#: modules/security/class-vectro-security.php:461
+#, php-format
+msgid "[Vectro] Login lockout on %s"
+msgstr ""
+
+#. translators: 1: IP, 2: attempts, 3: username, 4: duration, 5: date/time
+#: modules/security/class-vectro-security.php:466
+#, php-format
+msgid ""
+"IP address %1$s has been locked out after %2$d failed login attempts.\n"
+"\n"
+"Username attempted: %3$s\n"
+"Locked for: %4$d minutes\n"
+"Time: %5$s\n"
+"\n"
+"-- Vectro Security"
+msgstr ""
+
+#. translators: %s: site name
+#: modules/security/class-vectro-security.php:488
+#, php-format
+msgid "[Vectro] Admin login on %s"
+msgstr ""
+
+#. translators: 1: username, 2: IP, 3: date/time
+#: modules/security/class-vectro-security.php:493
+#, php-format
+msgid ""
+"Administrator login detected.\n"
+"\n"
+"User: %1$s\n"
+"IP: %2$s\n"
+"Time: %3$s\n"
+"\n"
+"-- Vectro Security"
+msgstr ""
+
+#: modules/security/class-vectro-security.php:624
+msgid "Login URL slug: use lowercase letters, numbers and single hyphens only (no spaces or other characters)."
+msgstr ""
+
+#. translators: 1: minimum length, 2: maximum length
+#: modules/security/class-vectro-security.php:631
+#, php-format
+msgid "Login URL slug must be %1$d to %2$d characters long."
+msgstr ""
+
+#: modules/security/class-vectro-security.php:638
+msgid "Login URL slug is a reserved WordPress path. Choose a different one."
+msgstr ""
+
+#: modules/security/class-vectro-security.php:641
+msgid "Login URL slug is already used by a page, post or term on this site. Choose a different one."
+msgstr ""
+
+#: modules/security/class-vectro-security.php:870
+msgid "Incorrect username or password. Please try again."
+msgstr ""
+
+#: modules/security/class-vectro-security.php:957
+msgid "XML-RPC services are disabled on this site."
+msgstr ""
+
+#: modules/security/class-vectro-security.php:1059
+msgid "Sorry, you are not allowed to list users."
+msgstr ""
+
+#: modules/security/class-vectro-security.php:1104
+msgid "REST API access is restricted to authenticated users."
+msgstr ""
+
+#: modules/security/class-vectro-security.php:1161
+msgid "WP_DEBUG is enabled. Disable on production."
+msgstr ""
+
+#: modules/security/class-vectro-security.php:1167
+msgid "A user with the login \"admin\" exists. Rename it to something unique."
+msgstr ""
+
+#: modules/security/class-vectro-security.php:1174
+msgid "Database table prefix is set to \"wp_\". Consider changing it."
+msgstr ""
+
+#: modules/security/class-vectro-security.php:1181
+msgid "Site is not served over HTTPS. Enable SSL to protect data in transit."
+msgstr ""
+
+#: modules/security/class-vectro-security.php:1187
+msgid "Theme/plugin file editor is enabled. Disable it via Vectro Security settings."
+msgstr ""
+
+#. translators: %s: file permissions
+#: modules/security/class-vectro-security.php:1198
+#, php-format
+msgid "wp-config.php has loose permissions (%s). Recommended: 0400 or 0440."
+msgstr ""
+
+#: vectro.php:34
+msgid "Vectro requires PHP 7.4 or higher. Please upgrade PHP."
+msgstr ""
+
+#: vectro.php:62
+msgid "Vectro Multisite Notice:"
+msgstr ""
+
+#: vectro.php:63
+msgid "Vectro has not been fully tested on Multisite. Activate it per-site only; do not network-activate. Features such as the custom login URL, maintenance mode, and security headers may behave unexpectedly across sites."
+msgstr ""
