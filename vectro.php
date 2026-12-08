@@ -3,7 +3,7 @@
  * Plugin Name:       Vectro: Modular Site Management
  * Plugin URI:        https://wpvectro.com
  * Description:       Modular WordPress site management: security, performance, and maintenance in one lightweight plugin. Disabled modules load zero code.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            Wonda Nation Solutions
@@ -38,7 +38,7 @@ if ( version_compare( PHP_VERSION, '7.4', '<' ) ) {
 	return;
 }
 
-// Multisite compatibility notice — dismissible, permanent per-user dismissal via user meta.
+// Multisite compatibility notice: dismissible, permanent per-user dismissal via user meta.
 // Vectro has not been fully tested on Multisite. Warn admins and discourage
 // network activation until per-site behaviour of each feature is verified.
 // Shown only on Vectro's own page and the Plugins screen, never site-wide.
@@ -86,7 +86,7 @@ if ( is_multisite() ) {
 }
 
 // Core constants.
-define( 'VECTRO_VERSION', '1.0.0' );
+define( 'VECTRO_VERSION', '1.0.1' );
 define( 'VECTRO_FILE', __FILE__ );
 define( 'VECTRO_DIR', plugin_dir_path( __FILE__ ) );
 define( 'VECTRO_URL', plugin_dir_url( __FILE__ ) );

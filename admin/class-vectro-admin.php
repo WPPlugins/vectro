@@ -105,8 +105,7 @@ class Vectro_Admin {
 			return;
 		}
 
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only tab routing.
-		if ( isset( $_GET['tab'] ) && 'compat' === sanitize_key( wp_unslash( $_GET['tab'] ) ) ) {
+		if ( 'compat' === self::current_tab() ) {
 			return;
 		}
 
@@ -196,6 +195,25 @@ class Vectro_Admin {
 	// =========================================================================
 
 	/**
+	 * The tab requested in ?tab=, resolved to a known tab slug.
+	 *
+	 * "compatibility" is accepted as an alias for the Compatibility tab;
+	 * any other unknown value falls back to the Dashboard.
+	 *
+	 * @return string
+	 */
+	public static function current_tab() {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only tab navigation.
+		$tab     = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'dashboard';
+		$aliases = array( 'compatibility' => 'compat' );
+		if ( isset( $aliases[ $tab ] ) ) {
+			$tab = $aliases[ $tab ];
+		}
+		$allowed = array( 'dashboard', 'security', 'performance', 'maintenance', 'compat', 'logs' );
+		return in_array( $tab, $allowed, true ) ? $tab : 'dashboard';
+	}
+
+	/**
 	 * Main page callback, routes to the correct tab renderer.
 	 */
 	public function render_page() {
@@ -203,12 +221,7 @@ class Vectro_Admin {
 			wp_die( esc_html__( 'You do not have permission to access this page.', 'vectro' ) );
 		}
 
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only tab navigation.
-		$tab          = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'dashboard';
-		$allowed_tabs = array( 'dashboard', 'security', 'performance', 'maintenance', 'compat', 'logs' );
-		if ( ! in_array( $tab, $allowed_tabs, true ) ) {
-			$tab = 'dashboard';
-		}
+		$tab = self::current_tab();
 		?>
 		<div class="vectro-wrap">
 
@@ -437,7 +450,13 @@ class Vectro_Admin {
 					$this->field_number( 'max_attempts', __( 'Max Attempts', 'vectro' ), __( 'Number of failed attempts before lockout.', 'vectro' ), $s, 1, 20 );
 					$this->field_number( 'lockout_duration', __( 'Lockout Duration (minutes)', 'vectro' ), __( 'How long to block the IP after too many attempts.', 'vectro' ), $s, 5, 1440 );
 					$this->field_toggle( 'custom_login_url', __( 'Custom Login URL', 'vectro' ), __( 'Hide wp-login.php behind a custom URL slug.', 'vectro' ), $s, $compat );
-					$this->field_text( 'custom_login_slug', __( 'Login URL Slug', 'vectro' ), __( 'e.g. "my-login" → yoursite.com/my-login. Lowercase letters, numbers and hyphens, at least 4 characters; not a WordPress path or an existing page, post or term slug.', 'vectro' ), $s );
+					$this->field_text(
+						'custom_login_slug',
+						__( 'Login URL Slug', 'vectro' ),
+						__( 'e.g. "my-login" → yoursite.com/my-login. Lowercase letters, numbers and hyphens, at least 4 characters; not a WordPress path or an existing page, post or term slug.', 'vectro' ),
+						$s,
+						__( 'Locked out? Add define( \'VECTRO_DISABLE_LOGIN_URL\', true ); to wp-config.php, or rename the vectro plugin folder.', 'vectro' )
+					);
 					if ( class_exists( 'Vectro_Security' ) && ! Vectro_Security::pretty_permalinks_enabled() ) {
 						printf(
 							'<div class="vectro-notice vectro-notice-warn"><p>%s</p></div>',
@@ -458,10 +477,10 @@ class Vectro_Admin {
 					<h3><?php esc_html_e( 'Hardening', 'vectro' ); ?></h3>
 					<?php
 					$this->field_toggle( 'disable_xmlrpc', __( 'Disable XML-RPC', 'vectro' ), __( 'Block all XML-RPC requests (403), and remove the X-Pingback header and RSD/pingback links.', 'vectro' ), $s, $compat );
-					$this->field_toggle( 'disable_file_editor', __( 'Disable File Editor', 'vectro' ), __( 'Remove the theme/plugin file editor from wp-admin.', 'vectro' ), $s );
-					$this->field_toggle( 'hide_wp_version', __( 'Hide WordPress Version', 'vectro' ), __( 'Removes version from generator tag and asset query strings.', 'vectro' ), $s );
+					$this->field_toggle( 'disable_file_editor', __( 'Disable File Editor', 'vectro' ), __( 'Remove the theme/plugin file editor from wp-admin.', 'vectro' ), $s, $compat );
+					$this->field_toggle( 'hide_wp_version', __( 'Hide WordPress Version', 'vectro' ), __( 'Removes the generator tag, and removes ?ver= from asset URLs only where it matches the WordPress version. Plugin and theme asset versions are kept.', 'vectro' ), $s );
 					$this->field_toggle( 'security_headers', __( 'Security Headers', 'vectro' ), __( 'Adds X-Frame-Options, X-Content-Type-Options, XSS protection, Referrer-Policy, and Permissions-Policy.', 'vectro' ), $s, $compat );
-					$this->field_toggle( 'block_author_scanning', __( 'Block Author Enumeration', 'vectro' ), __( 'Redirects ?author=N requests to prevent user discovery.', 'vectro' ), $s, $compat );
+					$this->field_toggle( 'block_author_scanning', __( 'Block Author Enumeration', 'vectro' ), __( 'Redirects ?author=N requests and returns a 401 for logged-out requests to the /wp/v2/users REST routes, so usernames cannot be discovered.', 'vectro' ), $s, $compat );
 					$this->field_toggle( 'restrict_rest_api', __( 'Restrict REST API', 'vectro' ), __( 'Require authentication for all REST API requests.', 'vectro' ), $s );
 					?>
 				</div>
@@ -469,7 +488,7 @@ class Vectro_Admin {
 				<div class="vectro-card">
 					<h3><?php esc_html_e( 'Alerts & Scan', 'vectro' ); ?></h3>
 					<?php
-					$this->field_toggle( 'email_alerts', __( 'Email Alerts', 'vectro' ), __( 'Send email on lockouts and administrator logins.', 'vectro' ), $s );
+					$this->field_toggle( 'email_alerts', __( 'Email Alerts', 'vectro' ), __( 'Sends an email on every administrator login and on every lockout.', 'vectro' ), $s );
 					$this->field_text( 'alert_email', __( 'Alert Email', 'vectro' ), __( 'Leave blank to use the site admin email address.', 'vectro' ), $s );
 					$this->field_toggle( 'daily_scan', __( 'Daily Security Scan', 'vectro' ), __( 'Automatically scan and score your site every day.', 'vectro' ), $s );
 					?>
@@ -480,14 +499,14 @@ class Vectro_Admin {
 					array(
 						__( 'Two-factor authentication (email code for admin users)', 'vectro' ),
 						__( 'File change monitoring (detect unauthorised modifications)', 'vectro' ),
-						__( 'Malware scanner (signature-based core/theme/plugin scan)', 'vectro' ),
 						__( 'IP blocklist / allowlist (manual IP management)', 'vectro' ),
 						__( 'Country blocking via GeoIP', 'vectro' ),
 						__( 'Login activity log (full history with details)', 'vectro' ),
 						__( 'Password strength enforcement', 'vectro' ),
 						__( 'Login page customiser (logo, colours, background)', 'vectro' ),
 					),
-					'vectro-security-pro'
+					'vectro-security-pro',
+					__( 'Coming soon to Vectro Pro: malware scanner.', 'vectro' )
 				);
 				?>
 
@@ -567,14 +586,14 @@ class Vectro_Admin {
 				<div class="vectro-card">
 					<h3><?php esc_html_e( 'Database Cleanup', 'vectro' ); ?></h3>
 					<?php
-					$this->field_toggle( 'clean_revisions', __( 'Clean Post Revisions', 'vectro' ), '', $s );
+					$this->field_toggle( 'clean_revisions', __( 'Clean Post Revisions', 'vectro' ), '', $s, $compat );
 					$this->field_number( 'revisions_to_keep', __( 'Revisions to Keep', 'vectro' ), __( '0 = delete all revisions.', 'vectro' ), $s, 0, 50 );
 					$this->field_toggle( 'clean_auto_drafts', __( 'Clean Auto-drafts', 'vectro' ), '', $s );
 					$this->field_toggle( 'clean_trashed_posts', __( 'Clean Trashed Posts', 'vectro' ), '', $s );
 					$this->field_toggle( 'clean_spam_comments', __( 'Clean Spam Comments', 'vectro' ), '', $s );
 					$this->field_toggle( 'clean_trash_comments', __( 'Clean Trashed Comments', 'vectro' ), '', $s );
 					$this->field_toggle( 'clean_transients', __( 'Clean Expired Transients', 'vectro' ), '', $s );
-					$this->field_toggle( 'optimize_tables', __( 'Optimise Database Tables', 'vectro' ), __( 'Runs OPTIMIZE TABLE on all WordPress tables.', 'vectro' ), $s );
+					$this->field_toggle( 'optimize_tables', __( 'Optimise Database Tables', 'vectro' ), __( 'Runs OPTIMIZE TABLE on all WordPress tables.', 'vectro' ), $s, $compat );
 					$this->field_toggle( 'auto_cleanup', __( 'Scheduled Auto-cleanup', 'vectro' ), '', $s );
 					$this->field_select(
 						'cleanup_frequency',
@@ -614,8 +633,8 @@ class Vectro_Admin {
 				<div class="vectro-card">
 					<h3><?php esc_html_e( 'Media & Heartbeat', 'vectro' ); ?></h3>
 					<?php
-					$this->field_toggle( 'lazy_load_images', __( 'Lazy Load Images', 'vectro' ), __( 'Adds native loading="lazy" to images.', 'vectro' ), $s );
-					$this->field_toggle( 'lazy_load_iframes', __( 'Lazy Load iFrames', 'vectro' ), __( 'Adds native loading="lazy" to iframes in content.', 'vectro' ), $s );
+					$this->field_toggle( 'lazy_load_images', __( 'Lazy Load Images', 'vectro' ), __( 'Adds native loading="lazy" to images.', 'vectro' ), $s, $compat );
+					$this->field_toggle( 'lazy_load_iframes', __( 'Lazy Load iFrames', 'vectro' ), __( 'Fallback only: adds loading="lazy" to iframes in post content when WordPress is not already lazy-loading them.', 'vectro' ), $s );
 					$this->field_toggle( 'heartbeat_control', __( 'Heartbeat Control', 'vectro' ), __( 'Reduce the admin heartbeat interval to save server resources.', 'vectro' ), $s, $compat );
 					$this->field_number( 'heartbeat_frequency', __( 'Heartbeat Interval (seconds)', 'vectro' ), __( 'Default is 60 s. Minimum is 15 s (the WordPress floor).', 'vectro' ), $s, 15, 300 );
 					$this->field_toggle( 'heartbeat_disable_frontend', __( 'Disable Heartbeat on Frontend', 'vectro' ), __( 'Completely disables heartbeat for site visitors.', 'vectro' ), $s, $compat );
@@ -677,6 +696,18 @@ class Vectro_Admin {
 				<div class="vectro-card">
 					<h3><?php esc_html_e( 'Auto-updates', 'vectro' ); ?></h3>
 					<?php
+					if ( Vectro_Compat::is_feature_blocked( 'maintenance', 'auto_updates' ) ) {
+						printf(
+							'<p class="vectro-field-managed">%s</p>',
+							esc_html(
+								sprintf(
+									/* translators: %s: plugin name, e.g. "Easy Updates Manager" */
+									__( 'Core Updates: Managed by %s', 'vectro' ),
+									Vectro_Compat::get_blocking_plugin( 'maintenance', 'auto_updates' )
+								)
+							)
+						);
+					}
 					$this->field_select(
 						'auto_update_core',
 						__( 'Core Updates', 'vectro' ),
@@ -695,7 +726,7 @@ class Vectro_Admin {
 
 				<div class="vectro-card">
 					<h3><?php esc_html_e( 'Plugin Auto-updates', 'vectro' ); ?></h3>
-					<p class="vectro-field-desc"><?php esc_html_e( 'These read and write the same auto-update settings as the Plugins screen — there is only one place this decision is made.', 'vectro' ); ?></p>
+					<p class="vectro-field-desc"><?php esc_html_e( 'These read and write the same auto-update settings as the Plugins screen, so this decision is only made in one place.', 'vectro' ); ?></p>
 					<?php
 					// Source of truth is WordPress's own native option, not a Vectro setting.
 					$enabled_plugins = (array) get_option( 'auto_update_plugins', array() );
@@ -730,7 +761,7 @@ class Vectro_Admin {
 
 				<div class="vectro-card">
 					<h3><?php esc_html_e( 'Theme Auto-updates', 'vectro' ); ?></h3>
-					<p class="vectro-field-desc"><?php esc_html_e( 'These read and write the same auto-update settings as the Themes screen — there is only one place this decision is made.', 'vectro' ); ?></p>
+					<p class="vectro-field-desc"><?php esc_html_e( 'These read and write the same auto-update settings as the Themes screen, so this decision is only made in one place.', 'vectro' ); ?></p>
 					<?php
 					// Source of truth is WordPress's own native option, not a Vectro setting.
 					$enabled_themes = (array) get_option( 'auto_update_themes', array() );
@@ -787,7 +818,7 @@ class Vectro_Admin {
 						$s
 					);
 					$this->field_toggle( 'maintenance_show_progress', __( 'Show Progress Bar', 'vectro' ), __( 'Display the animated progress bar and estimated time row.', 'vectro' ), $s );
-					$this->field_image( 'custom_logo_id', __( 'Maintenance Page Logo', 'vectro' ), __( 'Shown on the maintenance page instead of the site logo or the Vectro fallback.', 'vectro' ), $s );
+					$this->field_image( 'custom_logo_id', __( 'Maintenance Page Logo', 'vectro' ), __( 'Shown on the maintenance page. Without one, the site logo is used, or the site name if there is no site logo.', 'vectro' ), $s );
 					?>
 				</div>
 
@@ -814,14 +845,9 @@ class Vectro_Admin {
 
 				<?php
 				$this->render_pro_features_card(
-					array(
-						__( 'Scheduled database backups', 'vectro' ),
-						__( 'Full file + database backups', 'vectro' ),
-						__( 'Backup to cloud storage (Google Drive, Dropbox, S3)', 'vectro' ),
-						__( 'Uptime monitoring (self-ping with configurable interval)', 'vectro' ),
-						__( 'Downtime email / SMS alerts', 'vectro' ),
-						__( 'Safe mode (disable all plugins via secret URL)', 'vectro' ),
-					)
+					array(),
+					'',
+					__( 'Coming soon to Vectro Pro: scheduled and full backups, cloud backup storage, uptime monitoring with downtime alerts, and safe mode.', 'vectro' )
 				);
 				?>
 
@@ -834,7 +860,7 @@ class Vectro_Admin {
 
 			</form>
 
-			<?php Vectro_Pro_Bridge::render_upgrade_prompt(); ?>
+			<?php Vectro_Pro_Bridge::render_upgrade_prompt( __( 'See what Vectro Pro includes.', 'vectro' ) ); ?>
 		</div>
 		<?php
 	}
@@ -902,7 +928,7 @@ class Vectro_Admin {
 							foreach ( $data['blocks'] as $feature_key ) :
 								$override = isset( $overrides[ $feature_key ] ) && $overrides[ $feature_key ];
 								$parts    = explode( '/', $feature_key, 2 );
-								$f_label  = isset( $parts[1] ) ? ucwords( str_replace( '_', ' ', $parts[1] ) ) : $feature_key;
+								$f_label  = self::feature_label( $feature_key, isset( $parts[1] ) ? $parts[1] : $feature_key );
 								?>
 							<li class="vectro-compat-feature">
 								<span><?php echo esc_html( $f_label ); ?></span>
@@ -949,6 +975,37 @@ class Vectro_Admin {
 			</p>
 		</div>
 		<?php
+	}
+
+	/**
+	 * Feature label for the Compatibility tab: the same label the feature's
+	 * toggle has on its settings tab.
+	 *
+	 * @param string $feature_key Feature key, e.g. 'performance/defer_js'.
+	 * @param string $fallback    Feature slug, used if the key is unknown.
+	 * @return string
+	 */
+	private static function feature_label( $feature_key, $fallback ) {
+		$labels = array(
+			'security/limit_login'             => __( 'Limit Login Attempts', 'vectro' ),
+			'security/custom_login_url'        => __( 'Custom Login URL', 'vectro' ),
+			'security/disable_xmlrpc'          => __( 'Disable XML-RPC', 'vectro' ),
+			'security/disable_file_editor'     => __( 'Disable File Editor', 'vectro' ),
+			'security/security_headers'        => __( 'Security Headers', 'vectro' ),
+			'security/block_author_scanning'   => __( 'Block Author Enumeration', 'vectro' ),
+			'security/ssl_check'               => __( 'SSL check in the Security Scan', 'vectro' ),
+			'performance/clean_revisions'      => __( 'Clean Post Revisions', 'vectro' ),
+			'performance/optimize_tables'      => __( 'Optimise Database Tables', 'vectro' ),
+			'performance/disable_emojis'       => __( 'Disable WordPress Emojis', 'vectro' ),
+			'performance/disable_embeds'       => __( 'Disable oEmbed / Embeds', 'vectro' ),
+			'performance/remove_query_strings' => __( 'Remove Query Strings', 'vectro' ),
+			'performance/defer_js'             => __( 'Defer JavaScript', 'vectro' ),
+			'performance/disable_dashicons'    => __( 'Disable Dashicons (Frontend)', 'vectro' ),
+			'performance/lazy_load_images'     => __( 'Lazy Load Images', 'vectro' ),
+			'performance/heartbeat_control'    => __( 'Heartbeat Control', 'vectro' ),
+			'maintenance/auto_updates'         => __( 'Core Updates', 'vectro' ),
+		);
+		return isset( $labels[ $feature_key ] ) ? $labels[ $feature_key ] : ucwords( str_replace( '_', ' ', $fallback ) );
 	}
 
 	// =========================================================================
@@ -1116,8 +1173,9 @@ class Vectro_Admin {
 	 * @param string $label Label.
 	 * @param string $desc  Description.
 	 * @param array  $s     Settings array.
+	 * @param string $note  Optional one-line note shown under the description.
 	 */
-	private function field_text( $key, $label, $desc, $s ) {
+	private function field_text( $key, $label, $desc, $s, $note = '' ) {
 		$value = isset( $s[ $key ] ) ? sanitize_text_field( $s[ $key ] ) : '';
 		?>
 		<div class="vectro-field vectro-field-text">
@@ -1125,6 +1183,9 @@ class Vectro_Admin {
 				<label for="vectro_<?php echo esc_attr( $key ); ?>"><?php echo esc_html( $label ); ?></label>
 				<?php if ( $desc ) : ?>
 					<span class="vectro-field-desc"><?php echo esc_html( $desc ); ?></span>
+				<?php endif; ?>
+				<?php if ( $note ) : ?>
+					<span class="vectro-field-note"><?php echo esc_html( $note ); ?></span>
 				<?php endif; ?>
 			</div>
 			<input type="text"
@@ -1246,10 +1307,14 @@ class Vectro_Admin {
 	 * settings page, if Pro has registered one (menu_page_url() returns ''
 	 * otherwise, so the link never points at a missing page).
 	 *
+	 * Only features Vectro Pro implements today go in $features; planned
+	 * ones go in the single $coming_soon line.
+	 *
 	 * @param string[] $features      Feature descriptions.
 	 * @param string   $pro_page_slug Pro submenu page slug, or '' if none.
+	 * @param string   $coming_soon   Optional one-line "Coming soon" note.
 	 */
-	private function render_pro_features_card( $features, $pro_page_slug = '' ) {
+	private function render_pro_features_card( $features, $pro_page_slug = '', $coming_soon = '' ) {
 		if ( Vectro_Pro_Bridge::is_pro_active() ) {
 			$url = '' !== $pro_page_slug ? menu_page_url( $pro_page_slug, false ) : '';
 			if ( '' === $url ) {
@@ -1267,12 +1332,17 @@ class Vectro_Admin {
 		}
 		?>
 		<div class="vectro-card vectro-card-pro">
-			<h3><?php esc_html_e( 'Available in Vectro Pro', 'vectro' ); ?></h3>
-			<ul class="vectro-pro-list">
-				<?php foreach ( $features as $f ) : ?>
-					<li><?php echo esc_html( $f ); ?></li>
-				<?php endforeach; ?>
-			</ul>
+			<?php if ( ! empty( $features ) ) : ?>
+				<h3><?php esc_html_e( 'Available in Vectro Pro', 'vectro' ); ?></h3>
+				<ul class="vectro-pro-list">
+					<?php foreach ( $features as $f ) : ?>
+						<li><?php echo esc_html( $f ); ?></li>
+					<?php endforeach; ?>
+				</ul>
+			<?php endif; ?>
+			<?php if ( '' !== $coming_soon ) : ?>
+				<p class="vectro-desc-sm vectro-pro-soon"><?php echo esc_html( $coming_soon ); ?></p>
+			<?php endif; ?>
 		</div>
 		<?php
 	}
@@ -1448,7 +1518,7 @@ class Vectro_Admin {
 			$clean['custom_logo_id'] = 0;
 		}
 
-		// Plugin/theme auto-update selections are no longer Vectro settings —
+		// Plugin/theme auto-update selections are no longer Vectro settings;
 		// they write straight to WordPress's own native site options.
 		if ( 'maintenance' === $slug ) {
 			$this->save_native_auto_update_options( $raw );

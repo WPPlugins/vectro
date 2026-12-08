@@ -4,7 +4,7 @@ Tags: security, performance, maintenance, optimization, hardening
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,7 +25,7 @@ Harden your WordPress installation without touching code. Vectro blocks common a
 Clean up your database, optimise asset loading, and reduce page weight, all from a single settings tab. Every feature is independently toggleable so you only enable what your site actually needs.
 
 **Maintenance**
-Take control of WordPress updates, disable comments globally, manage maintenance mode with a clean holding page, and view your debug log from the admin without FTP. The Maintenance module is off by default — enable it from the Vectro Dashboard before these features apply.
+Take control of WordPress updates, disable comments globally, manage maintenance mode with a clean holding page, and view your debug log from the admin without FTP. The Maintenance module is off by default. Enable it from the Vectro Dashboard before these features apply.
 
 = Security Features =
 
@@ -38,7 +38,7 @@ Take control of WordPress updates, disable comments globally, manage maintenance
 * Block author enumeration: stops ?author=N scanning, and returns a 401 for logged-out requests to the /wp/v2/users REST routes (logged-in users, the block editor and application password clients are unaffected)
 * Restrict REST API to authenticated users
 * Hide login error messages: replace specific username/password errors with a generic message
-* Email alerts on lockouts and admin logins: with IP address and timestamp
+* Email alerts: an email on every administrator login and on every lockout, with IP address and timestamp (on by default)
 * Daily security scan with scoring: checks wp-config permissions, debug mode, default admin user, SSL, DB prefix, and more
 
 = Performance Features =
@@ -52,7 +52,7 @@ Take control of WordPress updates, disable comments globally, manage maintenance
 * Disable oEmbed: removes wp-embed.js
 * Disable Dashicons on the frontend: for non-logged-in visitors only
 * Header cleanup: removes RSD link, WLW manifest, shortlink, and optionally RSS feed links
-* Lazy load images and iframes: native loading="lazy" attribute
+* Lazy load images and iframes: keeps WordPress's native loading="lazy" on for images, and adds it to iframes in post content only when WordPress is not already doing so
 * Heartbeat control: configurable interval in admin, disable on frontend
 
 = Maintenance Features =
@@ -81,28 +81,25 @@ While Vectro is inactive none of its code runs, so every feature simply stops: w
 
 = Vectro Pro =
 
-Vectro Pro extends the plugin with advanced features:
+Vectro Pro is a separate plugin that adds these features:
 
 * Two-factor authentication for admin users
 * File change monitoring
-* Malware scanner
 * IP blocklist and allowlist
 * Country blocking via GeoIP
 * Login activity log
 * Password strength enforcement
-* HTML, CSS, and JS minification
+* HTML, inline CSS and inline JS minification
 * Asset preloading and DNS prefetch
 * Google Fonts served locally
-* WooCommerce script optimisation
-* Scheduled database backups
-* Cloud backup storage (Google Drive, Dropbox, Amazon S3)
-* Uptime monitoring and downtime alerts
-* Safe mode for debugging
+* WooCommerce script optimisation and cart fragment control
 * Custom Post Type creator
 * Custom Taxonomy creator
 * Custom Fields manager
 * Login page branding
+* Dashboard widget manager
 * Admin menu editor
+* Disable the block editor (Classic Editor)
 * Custom code snippets
 * Redirect manager
 * Robots.txt editor
@@ -111,10 +108,14 @@ Vectro Pro extends the plugin with advanced features:
 * Error log viewer
 * Plugin conflict detector
 * Self-repair tools
+* Page load time and database size tracking
+* PHP error email notifications
 * Cron job manager
 * REST API endpoint tester
 * File permissions checker
 * Server environment report
+
+Coming soon to Vectro Pro: malware scanner, backups (including cloud storage), uptime monitoring with downtime alerts, and safe mode.
 
 [Learn more about Vectro Pro](https://wpvectro.com)
 
@@ -141,7 +142,7 @@ All plugin data is removed on deletion: options, transients, activity logs, and 
 
 = What data does Vectro store? =
 
-Vectro keeps no login log. The login limiter stores the IP address of a client that failed to log in, with a count of its failed attempts. That record is removed after a successful login from that IP, after 12 hours without a lockout, or when a lockout ends. If email alerts are on, lockout and admin-login emails (with IP address, username and time) are sent to your alert address. Vectro sends nothing to any external service.
+Vectro keeps no login log. The login limiter stores the IP address of a client that failed to log in, with a count of its failed attempts. That record is removed after a successful login from that IP, after 12 hours without a lockout, or when a lockout ends. If email alerts are on, lockout and admin-login emails (with IP address, username and time) are sent to your alert address. The Activity Log (Vectro → Logs) records settings changes and other admin actions in the wp_options table, including the acting administrator's username and IP address. Only the most recent 200 entries are kept, and you can clear the log at any time with Clear Logs. Deleting Vectro removes the Activity Log along with all other plugin data. Vectro sends nothing to any external service.
 
 = Will it conflict with my existing plugins? =
 
@@ -174,7 +175,7 @@ Post in the WordPress.org support forum for this plugin. We aim to respond withi
 
 = Is there a Pro version? =
 
-Yes. Vectro Pro adds advanced security, performance, maintenance, site setup, and diagnostics features. Visit [wpvectro.com](https://wpvectro.com) to learn more.
+Yes. Vectro Pro adds advanced security and performance features, plus the Site Setup and Diagnostics modules. Visit [wpvectro.com](https://wpvectro.com) to learn more.
 
 == Screenshots ==
 
@@ -185,6 +186,18 @@ Yes. Vectro Pro adds advanced security, performance, maintenance, site setup, an
 5. Compatibility tab: detected plugins and auto-adjusted features with force-enable overrides.
 
 == Changelog ==
+
+= 1.0.1 =
+* Fix: every settings toggle the Compatibility tab lists as deferred now shows "Managed by [plugin]", including Lazy Load Images, Disable File Editor, Clean Post Revisions and Optimise Database Tables; Core Updates shows it when Easy Updates Manager is active
+* Fix: the Compatibility tab uses the same feature names as the settings tabs (for example "Defer JavaScript")
+* Fix: ?tab=compatibility opens the Compatibility tab; any other unknown tab opens the Dashboard
+* Fix: setting descriptions for Hide WordPress Version, Block Author Enumeration, Lazy Load iFrames and Maintenance Page Logo now describe what each setting does
+* Fix: "Available in Vectro Pro" lists and this readme only list features Vectro Pro has today; planned ones are marked "Coming soon"
+* Fix: on large screens the Vectro screen fills the admin content area, and the Dashboard's module cards and stats share one grid
+* Improved: Login URL Slug shows how to get back in if you are locked out
+* Improved: Email Alerts states that it emails on every administrator login and on every lockout
+* Improved: the FAQ explains what the Activity Log records and how long it is kept
+* Removed em and en dashes from interface text
 
 = 1.0.0 =
 * Initial release

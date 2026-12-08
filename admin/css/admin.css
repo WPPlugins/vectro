@@ -33,8 +33,23 @@
 	font-family: var(--vectro-font);
 	font-size: 13px;
 	color: var(--vectro-black);
-	margin: 0;
-	max-width: 1060px;
+	/* Fill the admin content area, with the same right gap as WordPress
+	   notices (15px), capped at a generous width for readability. Once the
+	   cap applies, the left margin takes half the spare width, which centres
+	   the container (margin-inline: auto) whatever the admin menu width;
+	   below the cap it is 0. */
+	margin: 0 15px 0 max(0px, calc((100% - 1600px) / 2));
+	max-width: 1600px;
+}
+
+/* WordPress notices on Vectro's screen share the container's edges. */
+body.toplevel_page_vectro #wpbody-content > .notice,
+body.toplevel_page_vectro #wpbody-content > div.updated,
+body.toplevel_page_vectro #wpbody-content > div.error {
+	box-sizing: border-box;
+	margin-left: max(0px, calc((100% - 1600px) / 2));
+	margin-right: 15px;
+	max-width: 1600px;
 }
 
 /* ============================================================
@@ -100,7 +115,7 @@
 
 .vectro-main { padding-bottom: 40px; }
 
-/* Pro: constrain width on the Diagnostics and Site Setup pages only — they
+/* Pro: constrain width on the Diagnostics and Site Setup pages only; they
    render long single-column forms/tables that spread too wide otherwise. */
 body.vectro_page_vectro-diagnostics .vectro-main,
 body.vectro_page_vectro-site-setup .vectro-main {
@@ -139,14 +154,18 @@ body.vectro_page_vectro-site-setup .vectro-main {
 
 /* ============================================================
    Module Grid
+   Module cards and the stats row use the same grid, so both
+   rows fill the container and end at the same right edge.
    ============================================================ */
 
-.vectro-module-grid {
+.vectro-module-grid,
+.vectro-stats-row {
 	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
 	gap: 16px;
-	margin-bottom: 28px;
 }
+
+.vectro-module-grid { margin-bottom: 28px; }
 
 .vectro-module-card {
 	background: var(--vectro-white);
@@ -199,14 +218,8 @@ body.vectro_page_vectro-site-setup .vectro-main {
 .vectro-module-link:hover { color: var(--vectro-blue); }
 
 /* ============================================================
-   Stats Row
+   Stats Row (grid shared with the module grid above)
    ============================================================ */
-
-.vectro-stats-row {
-	display: grid;
-	grid-template-columns: repeat(3, 1fr);
-	gap: 16px;
-}
 
 .vectro-stat-card {
 	background: var(--vectro-white);
@@ -247,6 +260,22 @@ body.vectro_page_vectro-site-setup .vectro-main {
 	margin-bottom: 16px;
 	overflow: hidden;
 }
+
+/* Text placed straight in a card (intro notes, "Managed by" lines, empty
+   states, the Pro link) and notices inside a card line up with the card's
+   fields: 18px from the sides, 11px between rows. */
+.vectro-card > p.vectro-field-desc,
+.vectro-card > .vectro-desc-sm,
+.vectro-card > .vectro-field-managed {
+	margin: 0;
+	padding: 11px 18px 0;
+}
+
+.vectro-card > p.vectro-field-desc:last-child,
+.vectro-card > .vectro-desc-sm:last-child,
+.vectro-card > .vectro-field-managed:last-child { padding-bottom: 11px; }
+
+.vectro-card > .vectro-notice { margin: 11px 18px; }
 
 .vectro-card h3 {
 	font-size: 11px;
@@ -466,8 +495,9 @@ body.vectro_page_vectro-site-setup .vectro-main {
    "Available in Vectro Pro" listing (plain text, no icons)
    ============================================================ */
 
-.vectro-pro-list { margin: 0; padding-left: 18px; list-style: disc; font-size: 13px; color: var(--vectro-grey-800); }
+.vectro-pro-list { margin: 0; padding: 12px 18px 6px 36px; list-style: disc; font-size: 13px; color: var(--vectro-grey-800); }
 .vectro-pro-list li { margin: 0 0 6px; }
+.vectro-pro-soon { color: var(--vectro-grey-600); }
 
 /* Maintenance page logo picker */
 .vectro-image-picker { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }

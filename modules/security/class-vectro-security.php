@@ -1209,7 +1209,7 @@ class Vectro_Security {
 		}
 
 		// Check: SSL not in use. Skipped when a dedicated SSL plugin (e.g.
-		// Really Simple SSL) is active — all other checks still run.
+		// Really Simple SSL) is active. All other checks still run.
 		if ( ! Vectro_Compat::is_feature_blocked( $this->slug, 'ssl_check' ) && ! is_ssl() ) {
 			$issues[] = __( 'Site is not served over HTTPS. Enable SSL to protect data in transit.', 'vectro' );
 			$deducts += $per_item;

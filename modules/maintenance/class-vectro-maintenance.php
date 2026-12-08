@@ -115,7 +115,7 @@ class Vectro_Maintenance {
 	/**
 	 * Send Vectro's own update summary email when enabled.
 	 *
-	 * When disabled, this only skips Vectro's summary — WordPress's own
+	 * When disabled, this only skips Vectro's summary; WordPress's own
 	 * native update emails are left untouched.
 	 */
 	private function init_update_emails() {

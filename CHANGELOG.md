@@ -3,6 +3,40 @@
 All notable changes to Vectro are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com).
 
+## [1.0.1] - 2026-12-08
+Fixes from the live review of 1.0.0 (docs/LIVE-FINDINGS-2026-12-08.md).
+
+### Fixed
+- "Managed by [plugin]" now shows on every settings toggle the
+  Compatibility tab lists as deferred: Disable File Editor, Clean Post
+  Revisions, Optimise Database Tables and Lazy Load Images were missing
+  it. Core Updates shows it when Easy Updates Manager is active.
+- Compatibility tab feature names match the settings tabs ("Defer
+  JavaScript", not "Defer Js").
+- `?tab=compatibility` is accepted as an alias for the Compatibility tab;
+  other unknown tab values still fall back to the Dashboard.
+- Setting descriptions brought in line with the code: Hide WordPress
+  Version, Block Author Enumeration, Lazy Load iFrames, Maintenance Page
+  Logo.
+- "Available in Vectro Pro" lists (all tabs) and the readme Pro section
+  list only features Vectro Pro implements; the malware scanner, backups,
+  cloud storage, uptime monitoring, downtime alerts and safe mode are
+  under a single "Coming soon to Vectro Pro" line. The Maintenance tab's
+  upgrade link reads "See what Vectro Pro includes."
+- Large screens: the container fills the admin content area (capped at
+  1600px) with WordPress notices on the same edges; the Dashboard's
+  module cards and stats row share one auto-fit grid.
+- Em and en dashes removed from interface strings and the readme.
+
+### Changed
+- Login URL Slug shows a one-line recovery hint
+  (VECTRO_DISABLE_LOGIN_URL or renaming the plugin folder).
+- Email Alerts description states it emails on every administrator
+  login and on every lockout.
+- Readme FAQ "What data does Vectro store?" covers the Activity Log
+  (username and IP of the acting admin, last 200 entries, removed on
+  uninstall).
+
 ## [1.0.0] - 2026-04-19
 Includes a pre-submission bug-fix pass; see docs/AUDIT-FREE-PLUGIN.md for
 the audit that drove it. `wn_vectro_version` (set on activation and

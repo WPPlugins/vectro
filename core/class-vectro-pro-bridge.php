@@ -56,15 +56,19 @@ class Vectro_Pro_Bridge {
 
 	/**
 	 * Render the single upgrade link for the bottom of a module settings page.
+	 *
+	 * @param string $text Optional link text, for a module page where Vectro
+	 *                     Pro has no built features yet. Defaults to the
+	 *                     standard "More features" wording.
 	 */
-	public static function render_upgrade_prompt() {
+	public static function render_upgrade_prompt( $text = '' ) {
 		if ( self::is_pro_active() ) {
 			return;
 		}
 		printf(
 			'<p class="vectro-upgrade-prompt"><a href="%s" target="_blank" rel="noopener noreferrer">%s</a></p>',
 			esc_url( self::get_upgrade_url() ),
-			esc_html__( 'More features for this module are available in Vectro Pro.', 'vectro' )
+			'' !== $text ? esc_html( $text ) : esc_html__( 'More features for this module are available in Vectro Pro.', 'vectro' )
 		);
 	}
 
